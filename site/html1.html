@@ -1,0 +1,31 @@
+<TITLE>CPL Compiler (HTML 1.0)</TITLE>
+<H1>1963 CPL Compiler (cplc)</H1>
+<P>
+<A HREF="index.html">HTML5</A> |
+<A HREF="html4.html">HTML 4.01</A> |
+<A HREF="html3.html">HTML 3.2</A> |
+<A HREF="html2.html">HTML 2.0</A> |
+<A HREF="index.wml">WAP 1.1 (WML)</A>
+</P>
+<P>
+Pure-Rust compiler, semantic analyzer, stack bytecode VM, and C99 backend for the 1963 Combined Programming Language (CPL), powered by mpc-rs.
+</P>
+<H2>Compiler Pipeline</H2>
+<DL>
+<DT>1. Lexer (src/lexer.rs)
+<DD>mpc-rs combinators, section/ASCII blocks, line/col spans
+<DT>2. Parser (src/parser.rs)
+<DD>Recursive descent: valof/result is, where, -&gt;, test/or, for
+<DT>3. Semantic Analyzer (src/sema.rs)
+<DD>Lexical scopes, arity checks, result is inside valof
+<DT>4. Bytecode VM (src/bytecode.rs, src/vm.rs)
+<DD>Stack bytecode IR and deterministic execution
+<DT>5. C99 Backend (src/c_backend.rs)
+<DD>Standalone C99 transpiler (--emit-c)
+</DL>
+<H2>Links</H2>
+<UL>
+<LI><A HREF="cpl_compiler/index.html">Rustdoc API</A>
+<LI><A HREF="https://github.com/Mr-Kumar-Abhishek/cpl-compiler">GitHub Repository</A>
+</UL>
+<ADDRESS>Abhishek Kumar - MIT License</ADDRESS>

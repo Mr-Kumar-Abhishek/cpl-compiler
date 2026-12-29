@@ -1,0 +1,38 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<HTML>
+<HEAD>
+<TITLE>CPL Compiler (cplc) — HTML 2.0</TITLE>
+</HEAD>
+<BODY>
+<P>
+<STRONG>cplc</STRONG> |
+<A HREF="index.html">HTML5</A> |
+<A HREF="html4.html">HTML 4.01</A> |
+<A HREF="html3.html">HTML 3.2</A> |
+<A HREF="html1.html">HTML 1.0</A> |
+<A HREF="index.wml">WAP 1.1 (WML)</A>
+</P>
+<HR>
+<H1>1963 CPL Compiler (cplc)</H1>
+<P>
+Pure-Rust compiler, semantic analyzer, stack bytecode VM, and C99 backend for the 1963 Combined Programming Language (CPL), powered by <CODE>mpc-rs</CODE>.
+</P>
+<H2>Compiler Pipeline</H2>
+<DL>
+<DT><STRONG>1. Lexer</STRONG> (<CODE>src/lexer.rs</CODE>)</DT>
+<DD><CODE>mpc-rs</CODE> combinators, <CODE>§</CODE>/<CODE>$(</CODE>/<CODE>{</CODE> blocks, 1-based spans.</DD>
+<DT><STRONG>2. Parser</STRONG> (<CODE>src/parser.rs</CODE>)</DT>
+<DD>Recursive descent: <CODE>valof</CODE>/<CODE>result is</CODE>, <CODE>where</CODE>, <CODE>-&gt;</CODE>, <CODE>test/or</CODE>, <CODE>for</CODE>.</DD>
+<DT><STRONG>3. Sema</STRONG> (<CODE>src/sema.rs</CODE>)</DT>
+<DD>Lexical scopes, arity checks, <CODE>result is</CODE> inside <CODE>valof</CODE>.</DD>
+<DT><STRONG>4. VM &amp; C99</STRONG> (<CODE>src/vm.rs</CODE>, <CODE>src/c_backend.rs</CODE>)</DT>
+<DD>Stack bytecode execution and standalone C99 emission.</DD>
+</DL>
+<HR>
+<P>
+<A HREF="cpl_compiler/index.html">Rustdoc API</A> |
+<A HREF="https://github.com/Mr-Kumar-Abhishek/cpl-compiler">GitHub Repository</A>
+</P>
+<ADDRESS>Abhishek Kumar · MIT License</ADDRESS>
+</BODY>
+</HTML>

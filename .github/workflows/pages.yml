@@ -55,7 +55,7 @@ jobs:
           START_TS=$(date +%s)
           command -v lynx links elinks w3m
           test -x /usr/lib/w3m/w3mimgdisplay || find /usr/lib -name w3mimgdisplay | grep -q w3mimgdisplay
-          for f in pages_out/index.html pages_out/html4.html pages_out/html3.html pages_out/html2.html pages_out/html1.html; do
+          for f in pages_out/index.html pages_out/cocomo.html pages_out/html4.html pages_out/html3.html pages_out/html2.html pages_out/html1.html; do
             T0=$(date +%s%3N)
             lynx -dump -nolist -width=80 "$f" | head -n 5
             links -dump -width 80 "$f" | head -n 5

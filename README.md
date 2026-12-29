@@ -25,7 +25,7 @@ cargo run -- examples/factorial.cpl --emit-c
 ```
 
 ## Engineering Documentation
-- [Developer Guide](docs/DEVELOPER-GUIDE.md)
+- [Developer Guide](docs/DEVELOPER-GUIDE.md) · [Man Page (`cplc.1`)](docs/cplc.1)
 - [Software Development Life Cycle (SDLC)](docs/SDLC.md)
 - [Software Requirements Specification (IEEE 830 SRS)](docs/SRS.md)
 - [Software Design Document (IEEE 1016 SDD)](docs/SDD.md)

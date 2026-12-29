@@ -56,5 +56,10 @@ cc -std=c99 -O2 /tmp/factorial.c -o /tmp/factorial && /tmp/factorial
    - C99 emission in `src/c_backend.rs`
 4. **Verify**: Run `cargo test` and `cargo doc --no-deps`.
 
-## 4. `mpc-rs` Integration Notes
-`src/lexer.rs` currently uses `mpc_parse` with `mpc_real`, `mpc_int`, `mpc_string_lit`, `mpc_ident`, `mpc_or`, `mpc_string`, and `mpc_oneof`. With `mpc-rs` enhancements `#1`–`#7` now implemented in `../mpc-rs`, future refactors can directly leverage `mpc_parse_prefix`, `mpc_trivia`, `mpc_new`/`mpc_define`, and `mpca_lang`.
+## 4. Man Page (`cplc.1`) & `mpc-rs` Integration Notes
+- **Install Local Man Page**:
+  ```bash
+  cp docs/cplc.1 /usr/local/share/man/man1/cplc.1 && chmod 644 /usr/local/share/man/man1/cplc.1
+  man cplc
+  ```
+- `src/lexer.rs` currently uses `mpc_parse` with `mpc_real`, `mpc_int`, `mpc_string_lit`, `mpc_ident`, `mpc_or`, `mpc_string`, and `mpc_oneof`. With `mpc-rs` enhancements `#1`–`#13` now implemented in `../mpc-rs`, future refactors can directly leverage `mpc_parse_prefix`, `mpc_parse_input`, `mpc_trivia`, `mpc_new`/`mpc_define`, `mpca_lang`, and `PrattParser<T>`.

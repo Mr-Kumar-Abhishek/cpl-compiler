@@ -1,0 +1,48 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="HandheldFriendly" content="true">
+  <meta name="MobileOptimized" content="width">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+  <link rel="alternate" type="text/vnd.wap.wml" href="index.wml" title="WAP 1.1 WML Deck">
+  <title>CPL Compiler (cplc) — HTML 4.01</title>
+  <style type="text/css">
+    body { font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 8px; background: #ffffff; color: #111111; line-height: 1.45; }
+    .wrap { max-width: 780px; margin: 0 auto; overflow-wrap: break-word; word-wrap: break-word; }
+    h1, h2 { font-size: 1.15em; margin: 10px 0 6px 0; }
+    p, li { font-size: 0.92em; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.82em; margin-top: 8px; }
+    th, td { border: 1px solid #888888; padding: 4px; text-align: left; word-wrap: break-word; overflow-wrap: break-word; }
+    th { background: #eeeeee; }
+    .nav { font-size: 0.85em; padding: 6px 0; border-bottom: 1px solid #cccccc; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <b>CPL Compiler</b> |
+      <a href="index.html">HTML5</a> |
+      <a href="html3.html">HTML 3.2</a> |
+      <a href="index.wml">WAP 1.1</a> |
+      <a href="cpl_compiler/index.html">Rustdoc</a>
+    </div>
+    <h1>1963 CPL Compiler (cplc)</h1>
+    <p>Pure-Rust compiler, semantic analyzer, stack bytecode VM, and C99 backend for the 1963 Combined Programming Language (CPL), powered by <code>mpc-rs</code>.</p>
+    <h2>Pipeline</h2>
+    <table summary="CPL compiler stages">
+      <tr><th>Stage</th><th>Module</th><th>Role</th></tr>
+      <tr><td>1. Lexer</td><td><code>lexer.rs</code></td><td><code>mpc-rs</code> combinators</td></tr>
+      <tr><td>2. Parser</td><td><code>parser.rs</code></td><td><code>valof</code>, <code>where</code>, <code>-&gt;</code>, <code>for</code></td></tr>
+      <tr><td>3. Sema</td><td><code>sema.rs</code></td><td>Scopes, arity, <code>valof</code></td></tr>
+      <tr><td>4. VM / C99</td><td><code>vm.rs</code>, <code>c_backend.rs</code></td><td>Bytecode &amp; C99 output</td></tr>
+    </table>
+    <p><small>
+      <a href="https://github.com/Mr-Kumar-Abhishek/cpl-compiler" target="_blank" rel="noopener noreferrer">GitHub Repo</a> |
+      <a href="https://mr-kumar-abhishek.github.io/html4.html">Portfolio (HTML 4.01)</a>
+    </small></p>
+  </div>
+</body>
+</html>

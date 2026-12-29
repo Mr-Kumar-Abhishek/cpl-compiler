@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="HandheldFriendly" content="true" />
+  <meta name="MobileOptimized" content="width" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'self'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="alternate" type="text/vnd.wap.wml" href="index.wml" title="WAP 1.1 WML Deck" />
+  <title>CPL Compiler (cplc) — 1963 Combined Programming Language in Rust</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#overview">CPL Compiler (cplc)</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#pipeline">Pipeline</a>
+        <a href="#examples">Examples</a>
+        <a href="#docs">Engineering Docs</a>
+        <a href="cpl_compiler/index.html">Rustdoc API</a>
+        <a href="https://github.com/Mr-Kumar-Abhishek/cpl-compiler" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="overview" class="hero">
+      <h1>1963 CPL Compiler &amp; Stack VM in Pure Rust</h1>
+      <p>
+        Compiler, semantic analyzer, stack bytecode VM, and C99 transpiler for Christopher Strachey's
+        <strong>Combined Programming Language (CPL, 1963)</strong>, lexed with
+        <a href="https://mr-kumar-abhishek.github.io/mpc-rs/"><code>mpc-rs</code></a> and zero external crates.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-val">9 / 9 Tests</div><div class="kpi-lbl">VM + cc -std=c99</div></div>
+        <div class="kpi-card"><div class="kpi-val">mpc-rs Lexer</div><div class="kpi-lbl">§, $(, {, ||, !</div></div>
+        <div class="kpi-card"><div class="kpi-val">Dual Backend</div><div class="kpi-lbl">Stack VM &amp; C99</div></div>
+        <div class="kpi-card"><div class="kpi-val">SDLC / IEEE</div><div class="kpi-lbl">SRS, SDD, TDD, Agile</div></div>
+      </div>
+    </section>
+
+    <section id="pipeline">
+      <h2>Compiler Pipeline</h2>
+      <table>
+        <thead><tr><th>Stage</th><th>Module</th><th>Responsibility</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Stage">1. Lexer</td><td data-label="Module"><code>src/lexer.rs</code></td><td data-label="Responsibility"><code>mpc-rs</code> combinators, <code>§</code>/<code>$(</code>/<code>{</code> blocks, 1-based spans</td></tr>
+          <tr><td data-label="Stage">2. Parser</td><td data-label="Module"><code>src/parser.rs</code></td><td data-label="Responsibility">Recursive descent: <code>valof</code>/<code>result is</code>, <code>where</code>, <code>-&gt;</code>, <code>test/or</code>, <code>for</code></td></tr>
+          <tr><td data-label="Stage">3. Sema</td><td data-label="Module"><code>src/sema.rs</code></td><td data-label="Responsibility">Lexical scopes, arity checks, <code>result is</code> inside <code>valof</code></td></tr>
+          <tr><td data-label="Stage">4a. VM</td><td data-label="Module"><code>src/bytecode.rs</code>, <code>vm.rs</code></td><td data-label="Responsibility">Stack bytecode IR &amp; deterministic execution</td></tr>
+          <tr><td data-label="Stage">4b. C99</td><td data-label="Module"><code>src/c_backend.rs</code></td><td data-label="Responsibility">Standalone C99 emission (<code>--emit-c</code>)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="examples">
+      <h2>CPL Example (<code>valof</code> + <code>where</code>)</h2>
+      <pre><code>let y = valof §
+    let temp = x * 2
+    result is temp + 1
+§ where x = 5
+
+WriteS("y = ")
+Write(y)
+Newline</code></pre>
+    </section>
+
+    <section id="docs">
+      <h2>SDLC, SRS, SDD, TDD &amp; Agile Documentation</h2>
+      <ul>
+        <li><a href="https://github.com/Mr-Kumar-Abhishek/cpl-compiler/blob/main/docs/SDLC.md">SDLC (6-Phase Lifecycle)</a></li>
+        <li><a href="https://github.com/Mr-Kumar-Abhishek/cpl-compiler/blob/main/docs/SRS.md">SRS (IEEE 830 Requirements &amp; EBNF)</a></li>
+        <li><a href="https://github.com/Mr-Kumar-Abhishek/cpl-compiler/blob/main/docs/SDD.md">SDD (IEEE 1016 Design Document)</a></li>
+        <li><a href="https://github.com/Mr-Kumar-Abhishek/cpl-compiler/blob/main/docs/TDD.md">TDD Test Matrix</a></li>
+        <li><a href="https://github.com/Mr-Kumar-Abhishek/cpl-compiler/blob/main/docs/AGILE-SPRINTS.md">Agile Sprints &amp; Backlog</a></li>
+        <li><a href="https://github.com/Mr-Kumar-Abhishek/cpl-compiler/blob/main/docs/DEVELOPER-GUIDE.md">Developer Guide</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    MIT License · <a href="https://mr-kumar-abhishek.github.io/">Mr-Kumar-Abhishek</a> ·
+    <a href="html4.html">HTML 4.01</a> · <a href="html3.html">HTML 3.2</a> · <a href="index.wml">WAP 1.1 (WML)</a>
+  </footer>
+</body>
+</html>

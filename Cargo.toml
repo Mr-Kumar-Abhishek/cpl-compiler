@@ -1,0 +1,20 @@
+[package]
+name = "cpl-compiler"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+authors = ["Abhishek Kumar <mr.kumar.abhishek@outlook.in>"]
+license = "MIT"
+description = "Pure-Rust compiler for the 1963 Combined Programming Language (CPL) powered by micro-parser-combinators-rust (mpc-rs)"
+readme = "README.md"
+
+[lib]
+name = "cpl_compiler"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cplc"
+path = "src/main.rs"
+
+[dependencies]
+micro-parser-combinators-rust = { path = "../mpc-rs" }

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE wml PUBLIC "-//WAPFORUM//DTD WML 1.1//EN" "http://www.wapforum.org/DTD/wml_1.1.xml">
+<wml>
+  <card id="main" title="CPL Compiler">
+    <p><b>CPL Compiler (cplc)</b><br/>1963 CPL in Pure Rust</p>
+    <p>
+      - mpc-rs combinator lexer<br/>
+      - valof / result is / where<br/>
+      - Stack VM &amp; C99 backend<br/>
+      - 9/9 TDD tests passing
+    </p>
+    <p>
+      <a href="html3.html">HTML 3.2</a> | <a href="html4.html">HTML 4.01</a>
+    </p>
+  </card>
+</wml>

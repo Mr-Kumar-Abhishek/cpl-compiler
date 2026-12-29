@@ -1,0 +1,10 @@
+|| Recursive factorial in 1963 CPL using McCarthy conditional (b -> e1, e2)
+let rec fact(n) = (n <= 1) -> 1, n * fact(n - 1)
+
+for i = 1 step 1 to 6 do §
+    WriteS("fact(")
+    Write(i)
+    WriteS(") = ")
+    Write(fact(i))
+    Newline
+§

@@ -1,0 +1,14 @@
+! CPL valof / result is + postfix where demonstration
+let y = valof §
+    let temp = x * 2
+    result is temp + 1
+§ where x = 5
+
+WriteS("y = ")
+Write(y)
+Newline
+
+let z = (a + b) where a = 10, b = 32
+WriteS("z = ")
+Write(z)
+Newline
